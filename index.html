@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P+DEZ6iPOpaeg7HhaaI4u+BsaiKOHFGyRlRAaFKox+s='; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kgKddd7JLFLPAHIbU5d2TrYctYnd8yB2SXQcEG4D6GY='; connect-src 'self' https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb072932b9a5ef86a19c1/main/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Центр загрузок</title>
 <style>
@@ -34,7 +34,7 @@ if(p.id){
  const dl=el('button','download','Скачать');
  dl.setAttribute('aria-label','Скачать · '+p.title+' · '+p.version);
  dl.onclick=async()=>{
-  dl.disabled=true;dl.textContent='Проверка…';by('error').textContent='';
+  dl.disabled=true;dl.textContent='Загрузка…';by('error').textContent='';
   try{
    const b=await unlock(p.blob);
    const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -54,11 +54,37 @@ info.append(el('code','',p.name),el('hr'),el('code','',p.sha256),copy);details.a
 document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
 }
 
+const remote='https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb072932b9a5ef86a19c1/main/'
+async function getData(file){
+ const onPages=location.hostname==='kylikov-byte.github.io'
+ const primary='./'+file
+ const urls=!onPages?[primary]:file==='catalog.dat'?[primary,remote+file]:[remote+file,primary]
+ for(const [i,url] of urls.entries()){
+  const ctl=new AbortController()
+  let timer
+  function reset(){clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),i?90000:30000)}
+  try{
+   reset()
+   const res=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctl.signal})
+   if(!res.ok||!res.body)throw Error()
+   const rd=res.body.getReader(),blocks=[]
+   let n=0, since=performance.now()
+   while(true){
+    const {done,value}=await rd.read()
+    if(done)break
+    blocks.push(value);n+=value.length
+    if(n>32*1024*1024)throw Error()
+    if(!i&&urls.length>1&&performance.now()-since>25000&&n<256000)throw Error()
+    reset()
+   }
+   return new Uint8Array(await new Blob(blocks).arrayBuffer())
+  }catch{ctl.abort()}finally{clearTimeout(timer)}
+ }
+ throw Error()
+}
 async function unlock(file){
  if(!/^(catalog|[a-f0-9]{32})\.dat$/.test(file))throw Error()
- const res=await fetch('./'+file,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
- if(!res.ok) throw Error()
- const b=new Uint8Array(await res.arrayBuffer())
+ const b=await getData(file)
  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(file)},key,b.slice(12))
 }
 function fail(text){
