@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P+DEZ6iPOpaeg7HhaaI4u+BsaiKOHFGyRlRAaFKox+s='; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Центр загрузок</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#13253a;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main,header,footer{width:min(1080px,92%);margin:auto}header,footer,.bar,.title,.row,.tools,.brand,a,button{display:flex;align-items:center}header,footer,.bar{justify-content:space-between}header{height:80px;font-size:.9rem}.brand{gap:10px;letter-spacing:.07em;font-weight:800}.brand svg{width:31px}.brand span{font-weight:400;color:#506277}.hero{position:relative;overflow:hidden;background:linear-gradient(117deg,#0d2036,#123857 70%,#195371);color:white;border-radius:22px;padding:42px 5%}.hero h1{font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.05em;line-height:1.12;margin:15px 0}.hero p{color:#d5e5f1;margin:0;max-width:52%}.hero small{letter-spacing:.14em;text-transform:uppercase;color:#79e0d0;font-weight:bold}.hero svg{position:absolute;width:40%;right:1%;top:0;height:100%}.bar{margin:32px 0 15px;gap:12px;flex-wrap:wrap}.tools{gap:6px;flex-wrap:wrap}button,a{font:inherit;font-weight:600;font-size:.91rem;cursor:pointer;gap:8px;text-decoration:none;color:#1857a5;border:0;background:transparent;padding:11px 15px;border-radius:10px;justify-content:center}button[aria-pressed=true]{background:#142c45;color:white}button:hover,summary:hover{background:#e2eaf5}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #009990}#refresh{padding-right:10px}#refresh svg,a svg{width:18px;height:18px}section{border:1px solid #dce3eb;background:white;border-radius:18px;overflow:hidden}.row{gap:19px;padding:23px 26px}.item+.item{border-top:1px solid #e6ebf1}.icon{width:48px;height:48px;display:grid;place-items:center;color:#1856af;background:#edf4ff;border-radius:13px;flex:none}.icon.doc{color:#167365;background:#e5f6f1}.icon svg{width:25px;height:25px}.desc{flex:1;min-width:0}h2{font-size:1.11rem;margin:0 0 5px;letter-spacing:-.02em}small,.meta,summary,footer,#notice{color:#54677d;font-size:.88rem}.meta{display:flex;gap:7px 13px;flex-wrap:wrap}.version{font-variant-numeric:tabular-nums;font-weight:600;color:#293f59}.download{background:#155ac0;color:white;min-width:135px}.download:hover{background:#104894}.links{gap:8px;display:flex;align-items:center}details{margin:0 26px 0 93px}summary{cursor:pointer;width:fit-content;padding:2px 6px;margin:-19px 0 15px -6px;border-radius:4px}code{overflow-wrap:anywhere;color:#213550}details div{padding:13px 16px;background:#f3f6f9;margin-bottom:16px;border-radius:10px;font-size:.88rem}details button{padding:7px 0}footer{gap:20px;padding:22px 0 35px;align-items:flex-start}footer p{margin:0;max-width:680px}#notice{min-height:1.5em;text-align:right}#error{color:#942c27}svg{display:block}
+@media(max-width:730px){header{height:64px}.brand span{display:none}.hero{padding:26px 22px}.hero svg{opacity:.28;width:55%;right:-13%}.hero p,.hero h1,.hero small{position:relative;z-index:1;max-width:95%}.row{align-items:flex-start;gap:12px;padding:19px;flex-wrap:wrap}.icon{width:38px;height:38px}.desc{flex-basis:70%}.links{width:100%;justify-content:space-between}.download{flex:1}details{margin:0 19px}summary{margin:-5px 0 12px -6px}footer{display:block}#notice{text-align:left;margin-top:10px}.tools{gap:0}.bar button{padding:10px 9px}.bar{margin:18px 0 12px}.hero h1{font-size:2rem}h2{font-size:1rem}.meta{font-size:.84rem}#refresh{padding-left:0}}
+.icon.fw{color:#6546a8;background:#f0ebfc}.fwtitle{background:#e8eef6;color:#223f61;padding:14px 24px;font-weight:700}.fwtitle small{display:block;font-weight:400;margin-top:3px;color:#3f546d}.note{font-size:.93rem;margin:9px 0 0}.check{color:#42576e;margin:4px 0 0;font-size:.9rem}.desc{overflow-wrap:anywhere}.tools{row-gap:6px}@media(max-width:730px){.fwtitle{padding:14px 18px}.tools{width:100%}.bar button{padding:10px 7px;font-size:.86rem}.hero svg{opacity:.16}}
+.bar{flex-wrap:wrap}.tools{flex:1 1 560px}.trial{padding:16px;border-radius:14px;background:#fff2d9;color:#773d08;line-height:1.55}.test-app,.test-fw{background:#fff2d9;color:#874500}.lock{max-width:490px;margin:16vh auto 0;padding:40px 32px;box-shadow:0 14px 60px #1639560a}.lock h1{font-size:1.65rem;line-height:1.2}.lock small{letter-spacing:.15em;color:#137669;font-weight:700}.lock p{color:#54677d}.download svg{width:18px;height:18px}.download:disabled{opacity:.7}.lock button[hidden]{display:none}.lock button{background:#155ac0;color:#fff}.links{flex-wrap:wrap}</style></head>
+<body><main><section class="lock"><small>ЦЕНТР ЗАГРУЗОК</small><h1>Доступ по ссылке</h1><p id="state" role="status">Открываем каталог…</p><button id="again" hidden>Повторить</button><noscript>Включите JavaScript для расшифровки.</noscript></section></main><script>'use strict';
+let messages;
+
+const by=id=>document.getElementById(id), icon=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+let rows=[],filter="all",key;
+function el(tag,cls,txt){const e=document.createElement(tag);e.className=cls;e.textContent=txt||'';return e}
+function draw(){
+const list=by('list');list.replaceChildren();
+if(filter.startsWith('test-'))list.append(el('p','trial',filter==='test-fw'?''+messages.fw+'':''+messages.app+''));
+let group="";for(const p of rows.filter(p=>filter==='all'?!p.kind.startsWith('test-'):p.kind===filter)){
+if(p.kind.endsWith('fw')&&p.group!==group){
+group=p.group;const g=el('div','fwtitle',group==='Master'?'Прошивки · Master':group);
+g.append(el('small','',group==='Пара '+messages.pair+''?'Master и Slave имеют разные BIN. Сверьте роль платы перед скачиванием.':group==='Master'?'Сверьте модель, ревизию и роль платы.':'Только для испытаний. Проверьте совместимость.'));list.append(g)}
+const item=el('article','item'),row=el('div','row'),pic=el('div','icon '+p.kind),d=el('div','desc'),meta=el('div','meta'),links=el('div','links');
+pic.innerHTML=icon(p.kind.endsWith('fw')?'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3':p.kind.endsWith('app')?'M2 4h20v13H2zM12 17v4M7 21h10':'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5');
+const size=p.bytes>1e6?(p.bytes/1e6).toLocaleString('ru',{maximumFractionDigits:2})+' МБ':Math.ceil(p.bytes/1000)+' КБ';
+meta.append(el('span','version',p.version),el('span','',p.platform),el('span','',p.name.split('.').pop().toUpperCase()+' · '+size));d.append(el('h2','',p.title),meta);
+if(p.kind==='fw'||p.kind.startsWith('test-')){meta.append(el('span','',p.date));d.append(el('p','note',p.change),el('p','check',p.status))}
+if(p.id){
+ const dl=el('a','download','Google Диск ↗');
+ dl.href='https://drive.google.com/file/d/'+p.id+'/view';dl.target='_blank';dl.rel='noopener noreferrer';
+ links.append(dl)
+}else{
+ const dl=el('button','download','Скачать');
+ dl.setAttribute('aria-label','Скачать · '+p.title+' · '+p.version);
+ dl.onclick=async()=>{
+  dl.disabled=true;dl.textContent='Проверка…';by('error').textContent='';
+  try{
+   const b=await unlock(p.blob);
+   const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(hex!==p.sha256||b.byteLength!==p.bytes)throw Error();
+   const a=el('a'),url=URL.createObjectURL(new Blob([b],{type:'application/octet-stream'}));
+   a.href=url;a.download=p.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   dl.textContent='Скачать ещё';
+  }catch{dl.textContent='Повторить';by('error').textContent='Не удалось проверить файл. Обновите каталог и повторите загрузку.'}
+  finally{dl.disabled=false}
+ };
+ links.append(dl)
+}
+row.append(pic,d,links);
+const details=el('details'),info=el('div'),copy=el('button','','Копировать SHA-256');copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.sha256);copy.textContent='Скопировано'}catch{copy.textContent='Выделите и скопируйте код вручную'}};
+info.append(el('code','',p.name),el('hr'),el('code','',p.sha256),copy);details.append(el('summary','','Файл и SHA-256'),info);item.append(row,details);list.append(item)
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+}
+
+async function unlock(file){
+ if(!/^(catalog|[a-f0-9]{32})\.dat$/.test(file))throw Error()
+ const res=await fetch('./'+file,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+ if(!res.ok) throw Error()
+ const b=new Uint8Array(await res.arrayBuffer())
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(file)},key,b.slice(12))
+}
+function fail(text){
+ by('state').textContent=text;by('again').hidden=false;by('again').onclick=()=>location.reload()
+}
+async function start(){
+ const f=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(f))return fail('Откройте полную ссылку от отправителя, включая часть после знака #.')
+ try{
+ const raw=Uint8Array.from(atob(f.replace(/-/g,'+').replace(/_/g,'/')+'='),v=>v.charCodeAt(0))
+ if(btoa(String.fromCharCode(...raw)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')!==f)throw Error()
+ key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ const c=JSON.parse(new TextDecoder().decode(await unlock('catalog.dat')))
+ rows=c.rows;messages=c.messages;document.body.innerHTML=c.layout
+ document.title=c.title
+ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw()});
+ by('refresh').onclick=()=>location.reload();
+ by('notice').textContent='Материалов · '+rows.length;
+ draw()
+ }catch{if(by('state'))fail('Каталог не открылся. Проверьте полную ссылку и подключение к сети.')}
+}
+window.addEventListener('hashchange',()=>location.reload())
+start()</script></body></html>
