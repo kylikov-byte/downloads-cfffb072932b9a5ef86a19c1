@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-THBwkvLxZbVhRVNc43PTAXnFuWtB4dp++FH38MKMLmI='; connect-src 'self' https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb072932b9a5ef86a19c1/main/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f7I7ge5DS/wBpLri6jYQ/YtIQNLtyC0C4ez1Pz4Lkiw='; connect-src 'self' https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb072932b9a5ef86a19c1/main/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Центр загрузок</title>
 <style>
@@ -138,7 +138,7 @@ async function start(){
  key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
  const c=JSON.parse(new TextDecoder().decode(await unlock(alternate||'catalog.dat')))
  rows=c.rows;messages=c.messages;document.body.innerHTML=c.layout
- document.title=c.title;if(!alternate){const info=el('p','check','Калькуляторы и презентации КБС открываются по отдельной ссылке для пресейла.');by('list').after(info)}
+ document.title=c.title
  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw()});
  document.querySelectorAll('[data-port]').forEach(b=>b.onclick=()=>{port=b.dataset.port;draw()})
  by('refresh').onclick=()=>location.reload();
