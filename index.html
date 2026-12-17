@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wR14lk2V5HceMXjr4uRyXqvaYHfjSf2Gmqakwc+q8nE='; connect-src 'self' https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb072932b9a5ef86a19c1/main/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VkBnEZHMZRQofHaoifr334v5Oso/Dogdv379trVX3kM='; connect-src 'self' https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb072932b9a5ef86a19c1/main/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Центр загрузок</title>
 <style>
@@ -12,14 +12,14 @@
 let messages;
 
 const by=id=>document.getElementById(id), icon=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>';
-let rows=[],filter="all",key,port="all";
+let alternate='';let rows=[],filter="all",key,port="all";
 function platform(p){return /^windows/i.test(p.platform)?'windows':/^mac/i.test(p.platform)?'macos':'shared'}
 const labels={windows:'Windows x64',macos:'macOS Intel',shared:'Общие материалы'};
 function el(tag,cls,txt){const e=document.createElement(tag);e.className=cls;e.textContent=txt||'';return e}
 function draw(){
 const list=by('list');list.replaceChildren();
 if(filter.startsWith('test-'))list.append(el('p','trial',filter==='test-fw'?''+messages.fw+'':''+messages.app+''));
-const show=!filter.endsWith('fw')
+const show=!alternate&&!filter.endsWith('fw')
 by('platforms').hidden=!show
 document.querySelectorAll('[data-port]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.port===port))
 const visible=rows.filter(p=>(filter==='all'?!p.kind.startsWith('test-'):p.kind===filter)&&(!show||port==='all'||platform(p)===port||platform(p)==='shared'&&p.kind==='doc'))
@@ -40,7 +40,7 @@ const item=el('article','item'),row=el('div','row'),pic=el('div','icon '+p.kind)
 pic.innerHTML=icon(p.kind.endsWith('fw')?'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3':p.kind.endsWith('app')?'M2 4h20v13H2zM12 17v4M7 21h10':'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5');
 const size=p.bytes>1e6?(p.bytes/1e6).toLocaleString('ru',{maximumFractionDigits:2})+' МБ':Math.ceil(p.bytes/1000)+' КБ';
 meta.append(el('span','version',p.version),el('span','',p.platform),el('span','',p.name.split('.').pop().toUpperCase()+' · '+size));d.append(el('h2','',p.title),meta);
-if(p.kind==='fw'||p.kind.startsWith('test-')){meta.append(el('span','',p.date));d.append(el('p','note',p.change),el('p','check',p.status))}
+if(alternate||p.kind==='fw'||p.kind.startsWith('test-')){if(p.date)meta.append(el('span','',p.date));d.append(el('p','note',p.change),el('p','check',p.status))}
 if(p.id){
  const dl=el('a','download','Google Диск ↗');
  dl.href='https://drive.google.com/file/d/'+p.id+'/view';dl.target='_blank';dl.rel='noopener noreferrer';
@@ -73,7 +73,7 @@ const remote='https://raw.githubusercontent.com/kylikov-byte/downloads-cfffb0729
 async function getData(file){
  const onPages=location.hostname==='kylikov-byte.github.io'
  const primary='./'+file
- const urls=!onPages?[primary]:file==='catalog.dat'?[primary,remote+file]:[remote+file,primary]
+ const urls=!onPages?[primary]:(file==='catalog.dat'||file===alternate)?[primary,remote+file]:[remote+file,primary]
  for(const [i,url] of urls.entries()){
   const ctl=new AbortController()
   let timer
@@ -106,15 +106,15 @@ function fail(text){
  by('state').textContent=text;by('again').hidden=false;by('again').onclick=()=>location.reload()
 }
 async function start(){
- const f=location.hash.slice(1);
+ const parts=location.hash.slice(1).split('.'),f=parts[0];if(parts.length===2&&/^[a-f0-9]{32}$/.test(parts[1]))alternate=parts[1]+'.dat';else if(parts.length!==1)return fail('Проверьте ссылку.');
  if(!/^[A-Za-z0-9_-]{43}$/.test(f))return fail('Откройте полную ссылку от отправителя, включая часть после знака #.')
  try{
  const raw=Uint8Array.from(atob(f.replace(/-/g,'+').replace(/_/g,'/')+'='),v=>v.charCodeAt(0))
  if(btoa(String.fromCharCode(...raw)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')!==f)throw Error()
  key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
- const c=JSON.parse(new TextDecoder().decode(await unlock('catalog.dat')))
+ const c=JSON.parse(new TextDecoder().decode(await unlock(alternate||'catalog.dat')))
  rows=c.rows;messages=c.messages;document.body.innerHTML=c.layout
- document.title=c.title
+ document.title=c.title;if(!alternate){const info=el('p','check','Калькуляторы и презентации КБС открываются по отдельной ссылке для пресейла.');by('list').after(info)}
  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw()});
  document.querySelectorAll('[data-port]').forEach(b=>b.onclick=()=>{port=b.dataset.port;draw()})
  by('refresh').onclick=()=>location.reload();
